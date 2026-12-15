@@ -28,7 +28,7 @@
 		"build:native": "APP_TARGET=native vite build && APP_TARGET=native node scripts/relative-index.js && cap sync"
 	},
 	"devDependencies": {
-		"@capacitor/cli": "^8.6.3",
+		"@capacitor/cli": "^9.0.0",
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.65.1",
 		"@sveltejs/adapter-static": "^4.0.0",
