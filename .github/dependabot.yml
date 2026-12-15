@@ -32,10 +32,18 @@ updates:
     cooldown: { default-days: 14 }
 
   # The Android app's Gradle plugin and AndroidX libraries (Capacitor's come with npm).
+  # Gradle and its Android plugin stay on the major versions Capacitor sets up (Capacitor 8: Gradle 8,
+  # plugin 8.x): the plugin 8.x fails on Gradle 9.6 and later (a Gradle internal API removed).
+  # Move both together with Capacitor's major version, by hand.
   - package-ecosystem: gradle
     directory: /android
     schedule: { interval: weekly }
     cooldown: { default-days: 14 }
+    ignore:
+      - dependency-name: gradle-wrapper
+        update-types: [version-update:semver-major]
+      - dependency-name: com.android.tools.build:gradle
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
