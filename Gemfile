@@ -2,4 +2,4 @@
 #   bundle install && bundle exec fastlane ios metadata
 source 'https://rubygems.org'
 
-gem 'fastlane', '~> 2.241.2'
+gem 'fastlane', '~> 2.242.0'
