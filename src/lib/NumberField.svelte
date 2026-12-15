@@ -38,9 +38,9 @@
 </script>
 
 <label class="field">
-	<span
-		>{label}{#if quantity.unit}&nbsp;<span class="unit">({quantity.unit})</span>{/if}</span
-	>
+	<span>
+		{label}{#if quantity.unit}&nbsp;<span class="unit">({quantity.unit})</span>{/if}
+	</span>
 	<input
 		type="text"
 		inputmode="decimal"

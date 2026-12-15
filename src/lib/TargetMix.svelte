@@ -16,24 +16,24 @@
 
 <fieldset class="kind">
 	<legend>{t.target.mix}</legend>
-	<label class="check"
-		><input
+	<label class="check">
+		<input
 			type="radio"
 			name="kind"
 			value="nitrox"
 			checked={!trimix}
 			onchange={() => update((t) => setKind(t, 'nitrox'))}
-		/> Nitrox</label
-	>
-	<label class="check"
-		><input
+		/> Nitrox
+	</label>
+	<label class="check">
+		<input
 			type="radio"
 			name="kind"
 			value="trimix"
 			checked={trimix}
 			onchange={() => update((t) => setKind(t, 'trimix'))}
-		/> Trimix</label
-	>
+		/> Trimix
+	</label>
 </fieldset>
 
 <div class="fields">
@@ -122,25 +122,26 @@
 
 {#snippet limits()}
 	<p class="hint numbers" data-testid="density-limits">
-		<span class="line"
-			>{@render values(t.target.recommended, {
+		<span class="line">
+			{@render values(t.target.recommended, {
 				density: format(DENSITY, DENSITY_LIMITS.recommended),
 				depth: format(depth, v.density.recommendedDepth)
-			})}</span
-		>
-		<span class="line"
-			>{@render values(t.target.maximum, {
+			})}
+		</span>
+		<span class="line">
+			{@render values(t.target.maximum, {
 				density: format(DENSITY, DENSITY_LIMITS.maximum),
 				depth: format(depth, v.density.maximumDepth)
-			})}</span
-		>
+			})}
+		</span>
 	</p>
 {/snippet}
 
 <!-- A text with its values each kept on one line. -->
 {#snippet values(text: string, parts: Record<string, string>)}
-	{#each split(text, parts) as part, i (i)}{#if part.value}<span class="nowrap">{part.text}</span
-			>{:else}{part.text}{/if}{/each}
+	{#each split(text, parts) as part, i (i)}{#if part.value}<span class="nowrap">
+				{part.text}
+			</span>{:else}{part.text}{/if}{/each}
 {/snippet}
 
 {#each v.errors as problem (problem)}
