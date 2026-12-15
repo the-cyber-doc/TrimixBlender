@@ -163,10 +163,10 @@
 
 <div class="group">
 	<div class="temperature">
-		<label class="check compensate"
-			><input type="checkbox" bind:checked={m.compensate} data-testid="compensate" />
-			{t.mix.compensated}</label
-		>
+		<label class="check compensate">
+			<input type="checkbox" bind:checked={m.compensate} data-testid="compensate" />
+			{t.mix.compensated}
+		</label>
 		{#if m.compensate}
 			<NumberField
 				label={t.mix.fillTemperature}
@@ -209,9 +209,9 @@
 		<p>{blendErrorText(result.error, preferences)}</p>
 		{#if result.error.code === 'drain'}
 			{@const drainTo = roundDown(bar, result.error.drainTo)}
-			<button type="button" class="secondary" onclick={() => (m.startPressure = drainTo)}
-				>{fill(t.mix.setCylinder, { pressure: format(bar, drainTo) })}</button
-			>
+			<button type="button" class="secondary" onclick={() => (m.startPressure = drainTo)}>
+				{fill(t.mix.setCylinder, { pressure: format(bar, drainTo) })}
+			</button>
 		{/if}
 	</div>
 {:else if !result}

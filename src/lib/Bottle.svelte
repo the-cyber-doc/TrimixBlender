@@ -50,8 +50,11 @@
 						fill={BAND_TEXT}
 						font-size="10"
 						text-anchor="middle"
-						dominant-baseline="central">{name(band.band)} {format(PERCENT, band.share)}</text
+						dominant-baseline="central"
 					>
+						{name(band.band)}
+						{format(PERCENT, band.share)}
+					</text>
 				{/if}
 			{/each}
 		</g>

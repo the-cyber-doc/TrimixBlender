@@ -90,9 +90,9 @@
 			</li>
 			{#each ENTRIES as entry (entry.path)}
 				<li role="none">
-					<a role="menuitem" href={link(entry.path)} aria-current={page.route.id === entry.path ? 'page' : undefined}
-						>{entry.label}</a
-					>
+					<a role="menuitem" href={link(entry.path)} aria-current={page.route.id === entry.path ? 'page' : undefined}>
+						{entry.label}
+					</a>
 				</li>
 			{/each}
 		</ul>

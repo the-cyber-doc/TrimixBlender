@@ -62,9 +62,9 @@
 			<li>{fill(t.about.howReal, { accuracy: Z_MAX_ERROR.join('; ') })}</li>
 			<li>{t.about.howTemperature}</li>
 			<li>
-				{#each split(t.about.howSource, { file: 'src/lib/formulas.ts' }) as part, i (i)}{#if part.value}<code
-							>{part.text}</code
-						>{:else}{part.text}{/if}{/each}
+				{#each split(t.about.howSource, { file: 'src/lib/formulas.ts' }) as part, i (i)}{#if part.value}<code>
+							{part.text}
+						</code>{:else}{part.text}{/if}{/each}
 			</li>
 		</ul>
 
