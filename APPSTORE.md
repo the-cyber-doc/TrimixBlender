@@ -247,6 +247,25 @@ review notes, say what the app is: a self-contained calculator that works fully 
 app, no web content loaded. Mention the real-gas model and the drawings. If rejected, answer in Resolution Center
 with the same points before changing anything.
 
+### Header artwork
+
+The App Store shows a large artwork at the top of the product page and, when the app is featured, on the Today and
+Games tabs. `npm run header` draws it (`scripts/store-header.js`, rendered by Playwright) into `fastlane/artwork/`;
+the files are generated and committed, as the screenshots are:
+
+| File                      | Apple's asset       | Size        | Art safe area             |
+| ------------------------- | ------------------- | ----------- | ------------------------- |
+| `app-store-universal.png` | Universal (16:9)    | 5244 × 2950 | 1402 × 962 at (1921, 660) |
+| `app-store-header.png`    | Product page header | 3840 × 1646 | 1646 × 661 at (1097, 493) |
+
+They follow Apple's [asset best practices](https://developer.apple.com/app-store/asset-best-practices/) and its
+creative assets specifications: opaque PNG (no alpha channel), the key artwork inside the safe area (the rest of the
+canvas, which devices crop, is only the sea's background), a single idea (a trimix fill by partial pressure: O2, then
+helium, then the top-up, in the app's gas colours), no price, URL, award or other store's logo, and no text, so nothing
+to translate. fastlane doesn't upload it: in App Store Connect, on the app's page, drop the Universal asset (or both
+files) where it says "Drag and drop to add assets", then check it with the **Preview** tool on every device before it
+goes live. Run `npm run header` again after a change of the gas colours or the icon's bottle.
+
 ### iOS signing: no accented letter in the certificate's name
 
 An accented letter in the team name (an Individual account's team is the person's name) breaks every upload:

@@ -112,7 +112,8 @@ store). Both are written into `fastlane/` (details: [APPSTORE.md](APPSTORE.md)):
 ```sh
 npm run listings       # after editing fastlane/listings.json: each store's text files
 npm run screenshots    # after a change in the UI: every screenshot, each language, phone and tablets
-npm run store          # both, after any change of the texts or the UI: everything ready to upload
+npm run header         # the App Store's header artwork (scripts/store-header.js), into fastlane/artwork/
+npm run store          # all three, after any change of the texts or the UI: everything ready to upload
 ```
 
 Commit the written text files with the JSON (`npm run test:unit` fails when they differ); the screenshots are
