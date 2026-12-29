@@ -253,15 +253,15 @@ An accented letter in the team name (an Individual account's team is the person'
 App Store Connect refuses the IPA with ITMS-90035 "Invalid Signature. Code failed to satisfy specified code
 requirement(s)", for `App.app/App` and each framework. CI's "iOS app" job fails before that, on
 `does not satisfy its designated Requirement`. The cause is an Apple bug (FB24633162; forum threads 843700 and
-855975), unfixed in Xcode 26 and 27.1. The certificate "Apple Distribution: Gaël …" stores "ë" precomposed (UTF-8
-`c3 ab`), but the designated requirement that codesign writes into the app stores it decomposed (`65 cc 88`), and the
-two never match. Nothing in the project can work around it.
+855975), unfixed in Xcode 26 and 27.1. A certificate such as "Apple Distribution: Zoë …" stores "ë" precomposed
+(UTF-8 `c3 ab`), but the designated requirement that codesign writes into the app stores it decomposed (`65 cc 88`), and
+the two never match. Nothing in the project can work around it.
 
 Fix, the only one Apple's forum reports as working:
 
-1. Ask Apple to write the team name without the accent ("Gael LE COZ"), at developer.apple.com > Contact Us >
-   Membership and Account. Mention ITMS-90035, FB24633162 and forum thread 843700. Apple says this is possible for an
-   Individual membership without changing your legal name.
+1. Ask Apple to write the team name without the accent (for example "Zoe" for "Zoë"), at developer.apple.com > Contact
+   Us > Membership and Account. Mention ITMS-90035, FB24633162 and forum thread 843700. Apple says this is possible for
+   an Individual membership without changing your legal name.
 2. Once it is renamed, revoke the Apple Distribution certificates that still carry the old name (developer.apple.com
    > Certificates). A rename doesn't change existing certificates.
 3. Rerun a signed build: Xcode's cloud signing issues a new certificate under the new name.
@@ -280,8 +280,9 @@ CI runs both on a release's tag, after signing (not on a manual signed run). Nei
 is pinned in `Gemfile.lock` (Dependabot updates it); `deliver` tells the iPhone and iPad screenshots apart by their
 size.
 
-By hand (Ruby 3.2 or later: `sudo dnf install ruby ruby-devel`, `brew install ruby`), for example after changing the
-listing or the screenshots between releases:
+By hand (Ruby 3.2 or later: `sudo dnf install ruby ruby-devel gcc make redhat-rpm-config` on Fedora,
+`sudo apt install ruby-full ruby-bundler build-essential` on Ubuntu 24.04 or later, `brew install ruby` on macOS), for
+example after changing the listing or the screenshots between releases:
 
 ```sh
 npm run store   # the texts and screenshots
