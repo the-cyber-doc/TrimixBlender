@@ -1,8 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
 // The store screenshots (`npm run screenshots`, see APPSTORE.md): not a test suite. The production
-// build, each area of the app (Available gases, Target mix, Mix to do) for a nitrox and a trimix
-// blend, in every language, at the sizes the stores ask for. Written where fastlane uploads them
+// build, five screenshots of the app's areas (Mix to do, Available gases, Target mix) for a nitrox
+// and a trimix blend, in every language, at the sizes the stores ask for. Written where fastlane uploads them
 // from (tests/screenshots/store.spec.ts).
 const PORT = 4185;
 

@@ -84,9 +84,10 @@ version.
 
 ### Screenshots
 
-`npm run screenshots` builds the app and takes, for each language, each area of the app (Available gases, Target
-mix, Mix to do) for a nitrox and a trimix blend: 6 per device and language, 192 in all, a phone and the tablets for
-each store (`playwright.screenshots.config.ts`, `tests/screenshots/store.spec.ts`).
+`npm run screenshots` builds the app and takes, for each language, five screenshots in this order (`SHOTS`): Mix to do
+for a nitrox blend, then for a trimix blend, Available gases (trimix), Target mix for the nitrox, then the trimix: 5
+per device and language, 160 in all, a phone and the tablets for each store. It first deletes the device's earlier
+screenshots, so that none from another order is uploaded (`playwright.screenshots.config.ts`, `tests/screenshots/store.spec.ts`).
 
 | Device                  | Size (px)   | Written to                                                                            |
 | ----------------------- | ----------- | ------------------------------------------------------------------------------------- |
@@ -188,7 +189,7 @@ New apps must target a recent Android version (the requirement moves each August
 ### Upload with fastlane (optional)
 
 [fastlane](https://docs.fastlane.tools/) uploads the listings, screenshots and AAB of every language in one command.
-Install: `gem install fastlane` (Ruby), or `brew install fastlane`.
+Install: `bundle install` (Ruby; the version of `Gemfile.lock`, as for the App Store below).
 
 Access, once: in Google Cloud, create a project, enable the **Google Play Android Developer API**, create a **service
 account** and a JSON key for it; in Play Console > **Users and permissions**, invite the service account's email with
@@ -197,10 +198,10 @@ the rights to edit the listing and release to testing tracks. Keep the JSON out 
 ```sh
 npm run screenshots   # the phone and tablet screenshots, into fastlane/metadata/android/
 # Listings and screenshots only:
-fastlane supply --package_name com.dolphinslabs.trimixblender --json_key ~/keys/play.json \
+bundle exec fastlane supply --package_name com.dolphinslabs.trimixblender --json_key ~/keys/play.json \
   --metadata_path fastlane/metadata/android --skip_upload_apk --skip_upload_aab --skip_upload_changelogs
 # The AAB to the internal test track (the first upload must be done in the console):
-fastlane supply --package_name com.dolphinslabs.trimixblender --json_key ~/keys/play.json \
+bundle exec fastlane supply --package_name com.dolphinslabs.trimixblender --json_key ~/keys/play.json \
   --metadata_path fastlane/metadata/android --aab trimix-blender-1.2.3.aab --track internal
 ```
 

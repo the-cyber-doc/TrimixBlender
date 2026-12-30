@@ -1,10 +1,10 @@
 import { test, type Page } from '@playwright/test';
-import { mkdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { relative } from 'node:path';
 
-// Store screenshots (playwright.screenshots.config.ts, `npm run screenshots`): for each language,
-// device and blend (nitrox, trimix), one screenshot per area of the app, that area open and the
-// others closed. Written into fastlane's folders (APPSTORE.md), a phone and the tablets for each store:
+// Store screenshots (playwright.screenshots.config.ts, `npm run screenshots`): for each language
+// and device, the five of SHOTS, in that order, each with one area of the app open and the others
+// closed. Written into fastlane's folders (APPSTORE.md), a phone and the tablets for each store:
 //   Google Play: fastlane/metadata/android/<locale>/images/phoneScreenshots/, sevenInchScreenshots/,
 //                tenInchScreenshots/ (links to the iPad's)
 //   App Store:   fastlane/screenshots/ios/<locale>/ (iPhone 6.9" and iPad 13", told apart by size)
@@ -48,6 +48,16 @@ const DEVICES = [
 ];
 
 const AREAS = ['gases', 'target', 'mix'] as const;
+type Area = (typeof AREAS)[number];
+
+/** The screenshots, in the stores' order (their number in the file name): the result first. */
+const SHOTS: [Area, keyof typeof BLENDS][] = [
+	['mix', 'nitrox'],
+	['mix', 'trimix'],
+	['gases', 'trimix'],
+	['target', 'nitrox'],
+	['target', 'trimix']
+];
 
 /** The blends shown: typed in the fields, as a user would. */
 const BLENDS = {
@@ -103,8 +113,17 @@ for (const device of DEVICES) {
 			}, language.app);
 			await page.goto('./');
 			await page.locator(`html[lang="${language.app}"]`).waitFor();
-			let n = 1;
-			for (const [kind, blend] of Object.entries(BLENDS)) {
+			const folders = device.folders.map((folder) => folder(language));
+			// This device's earlier screenshots go first: a file left from another order would be uploaded too.
+			for (const folder of folders) {
+				mkdirSync(folder, { recursive: true });
+				for (const file of readdirSync(folder))
+					if (file.includes(`_${device.name}-`)) rmSync(`${folder}/${file}`, { force: true });
+			}
+			for (const [kind, blend] of Object.entries(BLENDS) as [
+				keyof typeof BLENDS,
+				(typeof BLENDS)[keyof typeof BLENDS]
+			][]) {
 				await showArea(page, 1);
 				await page.locator('fieldset.kind input[type="radio"]').nth(blend.kind).check();
 				for (const [id, value] of Object.entries(blend.fields)) {
@@ -113,6 +132,8 @@ for (const device of DEVICES) {
 					await page.getByTestId(id).blur();
 				}
 				for (const [index, area] of AREAS.entries()) {
+					const shot = SHOTS.findIndex(([a, k]) => a === area && k === kind);
+					if (shot < 0) continue;
 					await showArea(page, index);
 					// The blend's result in view: the bottles from the top of the screen (under the header).
 					await page.evaluate((mix) => {
@@ -121,8 +142,8 @@ for (const device of DEVICES) {
 						const top = mix && bottles ? bottles.getBoundingClientRect().top + window.scrollY - header - 16 : 0;
 						window.scrollTo(0, top);
 					}, area === 'mix');
-					const file = `${n++}_${device.name}-${area}-${kind}.png`;
-					const [first, ...others] = device.folders.map((folder) => folder(language));
+					const file = `${shot + 1}_${device.name}-${area}-${kind}.png`;
+					const [first, ...others] = folders;
 					await page.screenshot({ path: `${first}/${file}`, animations: 'disabled', caret: 'hide' });
 					for (const folder of others) link(first, folder, file);
 				}
